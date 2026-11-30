@@ -1,7 +1,7 @@
 # Climate-forced SEIRS–B model of leptospirosis in the Philippines
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
-[![Jupyter](https://img.shields.io/badge/notebook-Jupyter-orange.svg)](notebook/leptospirosis_SEIRS_B_PLOSONE.ipynb)
+[![Jupyter](https://img.shields.io/badge/notebook-Jupyter-orange.svg)](leptospirosis_SEIRS_B_PLOSONE.ipynb)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Manuscript](https://img.shields.io/badge/manuscript-PLOS%20ONE%20submission-lightgrey.svg)](#citation)
 
@@ -16,18 +16,20 @@ A single Jupyter notebook reproduces **every number, table and figure** in the p
 
 ## Contents
 
-- [Overview](#overview)
-- [Key findings](#key-findings)
-- [The model](#the-model)
-- [Repository structure](#repository-structure)
-- [Data](#data)
-- [Quick start](#quick-start)
-- [Reproducing the paper](#reproducing-the-paper)
-- [Methods at a glance](#methods-at-a-glance)
-- [Limitations](#limitations)
-- [Citation](#citation)
-- [License](#license)
-- [Acknowledgments](#acknowledgments)
+- [Climate-forced SEIRS–B model of leptospirosis in the Philippines](#climate-forced-seirsb-model-of-leptospirosis-in-the-philippines)
+  - [Contents](#contents)
+  - [Overview](#overview)
+  - [Key findings](#key-findings)
+  - [The model](#the-model)
+  - [Repository structure](#repository-structure)
+  - [Data](#data)
+  - [Quick start](#quick-start)
+  - [Reproducing the paper](#reproducing-the-paper)
+  - [Methods at a glance](#methods-at-a-glance)
+  - [Limitations](#limitations)
+  - [Citation](#citation)
+  - [License](#license)
+  - [Acknowledgments](#acknowledgments)
 
 ---
 
@@ -38,7 +40,7 @@ Leptospirosis is endemic in the Philippines. Cases rise every wet season and sur
 The model couples a human **SEIRS** structure (susceptible, exposed, infectious, recovered, susceptible again) to an environmental pool of pathogenic *Leptospira* (**B**). Rainfall drives a lagged **flood index** that amplifies both reservoir shedding into the environment and human exposure, while **temperature** modulates how long the bacteria survive. The model is calibrated to national Department of Health (DOH) surveillance data for 2022–2025 and validated on January–August 2026.
 
 <p align="center">
-  <img src="notebook/figures/Fig1_model_diagram.png" width="780" alt="Structure of the climate-forced SEIRS–B model">
+  <img src="figures/Fig1_model_diagram.png" width="780" alt="Structure of the climate-forced SEIRS–B model">
 </p>
 <p align="center"><em>Model structure. Solid arrows are population flows; dashed arrows are forcing or influence terms.</em></p>
 
@@ -54,7 +56,7 @@ The model couples a human **SEIRS** structure (susceptible, exposed, infectious,
 | What do climate scenarios imply? | +20% wet-season rainfall raises annual cases by 12.4% (robust: +7.1% to +13.3% across refitted samples). The effect of +2 °C warming ranges from −17.7% to +33.6%; its direction depends on the unmeasured thermal optimum of *Leptospira*. |
 
 <p align="center">
-  <img src="notebook/figures/Fig3_fit_validation.png" width="640" alt="Model fit and validation">
+  <img src="figures/Fig3_fit_validation.png" width="640" alt="Model fit and validation">
 </p>
 <p align="center"><em>Monthly reported cases with the fitted mean and 95% prediction interval; the shaded area is the out-of-sample validation period.</em></p>
 
@@ -89,31 +91,16 @@ Four parameters are estimated from the data:
 | θ | Annual trend in reported incidence (+32.1% per year) | 0.278 (0.187–0.368) |
 | k | Negative binomial dispersion | 8.38 (6.17–14.70) |
 
-All other parameters, with sources and the ranges tested, are listed in Table 2 of the manuscript and in [`notebook/outputs/table_parameters.csv`](notebook/outputs/table_parameters.csv).
+All other parameters, with sources and the ranges tested, are listed in Table 2 of the manuscript and in [`outputs/table_parameters.csv`](outputs/table_parameters.csv).
 
 ## Repository structure
 
 ```
 .
 ├── README.md
-├── LICENSE
-├── CITATION.cff
 ├── requirements.txt
-├── data/
-│   └── lepto_monthly_by_region.csv     # monthly cases and deaths by region, 2020-01 to 2026-09
-├── notebook/
-│   ├── leptospirosis_SEIRS_B_PLOSONE.ipynb   # the complete, executed analysis
-│   ├── figures/                        # all figures (PNG); TIFF copies are written when you run it
-│   └── outputs/
-│       ├── results.json                # every number quoted in the paper
-│       ├── national_monthly_cases.csv  # national series used for calibration (S1 Dataset)
-│       ├── annual_summary.csv          # cases, deaths, CFR and case mix by year (S1 Table)
-│       ├── fitted_series.csv           # observed vs fitted cases with prediction intervals
-│       ├── table_*.csv                 # Tables 2–7 of the paper and the PRCC values
-│       ├── pagasa_science_garden_normals.csv
-│       ├── bootstrap_500.npy           # cached bootstrap estimates
-│       └── sensitivity_LHS500.json     # cached refitted one-at-a-time and LHS results
-└── paper_codes/                        # earlier scripts used for draft v1.0 (superseded by the notebook)
+├── leptospirosis_SEIRS_B_PLOSONE.ipynb   # the complete, executed analysis
+|── figures/                        # all figures (PNG); TIFF copies are written when you run it
 ```
 
 ## Data
@@ -130,7 +117,6 @@ Notes on the data:
 
 - Suspect cases make up 84.8% of all records, so the series measures clinically notified disease, not laboratory-confirmed infection.
 - 2020–2021 (COVID-19 period) are excluded from calibration, and September 2026 is excluded because the extract ends on September 12.
-- If the DOH line list (`.xlsx`) is placed in `data/`, the notebook uses it and also computes the onset-to-consultation delay (median 8 days). With only the CSV, every result is identical except that this delay summary and panel B of S2 Fig are skipped.
 
 ## Quick start
 
@@ -140,7 +126,7 @@ cd leptospirosis-model-source-codes
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-jupyter notebook notebook/leptospirosis_SEIRS_B_PLOSONE.ipynb
+jupyter notebook leptospirosis_SEIRS_B_PLOSONE.ipynb
 ```
 
 Then choose **Kernel → Restart & Run All**. The notebook finds `data/` automatically.
